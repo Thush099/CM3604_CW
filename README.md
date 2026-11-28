@@ -27,6 +27,16 @@ python factchecking_main.py --mode entailment
 
 Pass `--cuda` with `--mode entailment` if running on a CUDA-enabled GPU.
 
+## Running the Tests
+
+Unit tests cover the core decision logic (preprocessing, word-recall threshold, and prediction paths):
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The suite stubs heavy ML dependencies when they are not installed, so it runs on a bare Python install.
+
 ## Helper Scripts
 
 - `eda.py`: Explores biography/fact counts, S/NS/IR label distribution, and passage length statistics.
