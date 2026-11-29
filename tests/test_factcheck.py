@@ -109,5 +109,28 @@ class WordRecallThresholdFactCheckerTest(unittest.TestCase):
         self.assertEqual(checker.preprocess("cat dog", exclude_tokens={"cat"}), {"dog"})
 
 
+class WordRecallSearchTest(unittest.TestCase):
+    def test_finds_match_in_a_later_passage(self):
+        checker = WordRecallThresholdFactChecker(threshold=0.5)
+        passages = [
+            {"title": "Other", "text": "Cooking involves heat and timing."},
+            {"title": "T", "text": "Paris is the capital of France."},
+        ]
+        self.assertEqual(checker.predict("Paris is the capital of France", passages), "S")
+
+    def test_finds_match_in_a_later_sentence(self):
+        checker = WordRecallThresholdFactChecker(threshold=0.5)
+        passage = [{"title": "T", "text": "Unrelated opening words here. Paris is the capital of France."}]
+        self.assertEqual(checker.predict("Paris is the capital of France", passage), "S")
+
+    def test_no_match_across_passages_is_not_supported(self):
+        checker = WordRecallThresholdFactChecker(threshold=0.5)
+        passages = [
+            {"title": "A", "text": "Cooking involves heat."},
+            {"title": "B", "text": "Gardening needs water and sun."},
+        ]
+        self.assertEqual(checker.predict("Paris is the capital of France", passages), "NS")
+
+
 if __name__ == "__main__":
     unittest.main()
